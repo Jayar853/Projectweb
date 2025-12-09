@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Baguio Beach Travel</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700&display=swap');
+
+/* RESET */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1400&q=80')
+  no-repeat center center/cover;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(135, 206, 235, 0.4), rgba(0, 191, 255, 0.3));
+  z-index: 0;
+}
+
+/* Sun Effect */
+.sun {
+  position: fixed;
+  top: 10%;
+  right: 10%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, #ffd700 0%, #87ceeb 70%, transparent 100%);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: glow 4s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes glow {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  padding: 50px 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(173, 216, 230, 0.2);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+}
+
+header .logo {
+  position: absolute;
+  left: 40px;
+  display: flex;
+  align-items: center;
+  font-family: 'Pacifico', cursive;
+  font-size: 28px;
+  color: white;
+}
+
+header .logo img {
+  width: 75px;
+  height: 70px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+header nav {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 30px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: #00bfff;
+}
+
+/* COTTAGE BUTTON RIGHT SIDE */
+.cottage-btn {
+  position: absolute;
+  right: 0;
+  padding: 10px 22px;
+  border: 2px solid white;
+  border-radius: 40px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.cottage-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}
+
+/* MAIN SECTION */
+main {
+  max-width: 1200px;
+  margin: 260px auto 40px;
+  padding: 0 30px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Title Section */
+.title-section {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.main-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 72px;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.75);
+}
+
+.book-now-btn {
+  background: linear-gradient(45deg, #00bfff, #1e90ff);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.book-now-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  color: #222;
+  width: 30%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-info { padding: 15px 18px; }
+
+.card-name {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #1e90ff;
+}
+
+.stars {
+  color: #f1b434;
+  margin-bottom: 12px;
+}
+
+/* ------------------------------- */
+/* COTTAGE SECTION */
+/* ------------------------------- */
+ :root {      
+  --bs-bg:#f6f8fa;      
+  --bs-card:#ffffff;      
+  --bs-muted:#6b7280;      
+  --bs-accent:#1e40af;      
+  --bs-radius:12px;      
+}    
+* {
+  box-sizing: border-box;
+} 
+label {
+  color: #111827;
+  font-weight: 600;
+} 
+
+.cottages-section {
+font-family: Inter, system-ui, Arial;
+background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+color:#111827;
+min-height: 100vh;
+padding:0 ;
+padding: 80px 50px;
+border-radius: 20px;
+}
+
+
+.bs-section-title {
+font-family: 'Pacifico', cursive;
+font-size: 48px;
+color:white;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.75);
+margin-bottom:30px;
+text-align:center;
+
+}
+
+.bs-grid {
+display:grid;
+grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+gap:28px;
+margin-top:28px;
+}
+
+.bs-card {
+background:var(--bs-card);
+border-radius:var(--bs-radius);
+padding:26px;
+box-shadow:0 8px 18px rgba(16,24,40,0.06);
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+overflow:hidden;
+min-height:300px;
+animation: bs-fadeIn 1s forwards;
+}
+
+@keyframes bs-fadeIn {
+from { opacity: 0; transform: translateY(20px);}
+to { opacity:1; transform:translateY(0);}
+}
+
+.bs-card-img {
+width:90%;
+height:180px;
+object-fit:cover;
+border-radius:var(--bs-radius);
+margin-bottom:16px;
+cursor:pointer;
+}
+
+.bs-title { font-weight:700; margin:0 0 8px; }
+.bs-price { color:var(--bs-accent); font-weight:700; font-size:18px; }
+
+.bs-caption {
+color: var(--bs-muted);
+font-size: 14px;
+margin-top: 4px;
+}
+
+.bs-btn {
+  background: linear-gradient(135deg, #4fc3f7, #0288d1);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25);
+}
+
+.bs-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 123, 255, 0.35);
+}
+
+.bs-btn:active {
+  transform: scale(0.96);
+}
+
+.bs-modal {
+display:none;
+position:fixed;
+top:0; left:0;
+width:100%; height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.bs-modal-content {
+background:white;
+padding:30px;
+border-radius:var(--bs-radius);
+width:90%;
+max-width:450px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+position:relative;
+}
+
+.bs-close-btn {
+position:absolute;
+top:10px;
+right:15px;
+background:none;
+border:none;
+font-size:22px;
+cursor:pointer;
+}
+
+label { display:block; margin:10px 0 4px; font-weight:600; }
+input, select {
+width:100%;
+padding:10px;
+border:1px solid #d1d5db;
+border-radius:8px;
+font-size:14px;
+}
+
+.bs-submit-btn {
+margin-top:18px;
+width:100%;
+background:linear-gradient(180deg,#2563eb,#1e40af);
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* IMAGE VIEW */
+#bs-image-modal img {
+max-width:80%;
+max-height:80%;
+border-radius:10px;
+}
+.bs-modal-btn {
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:40px;
+color:white;
+cursor:pointer;
+padding:10px;
+background:rgba(0,0,0,0.5);
+border-radius:50%;
+user-select:none;
+}
+#bs-prev-btn { left:30px; }
+#bs-next-btn { right:30px; }
+#bs-close-img { top:20px; right:20px; font-size:35px; transform:none;}
+
+
+/* ===== RECEIPT STYLES ===== */
+#bs-receipt-details {
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f9fafb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  font-size: 15px;
+}
+
+.bs-receipt-logo {
+  width: 120px;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+
+#bs-receipt-details p {
+  margin: 6px 0;
+}
+
+
+/* ------------------------------- */
+/* GALLERY SECTION */
+/* ------------------------------- */
+
+ #beachGallerySection {
+    background: linear-gradient(to bottom, #87ceeb 0%, #00bfff 50%, #ffffff 100%);
+    padding-bottom: 50px;
+  }
+
+  #beachGalleryHeader {
+    text-align: center;
+    padding: 40px 20px 30px 20px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px #ff8c00;
+    letter-spacing: 6px;
+  }
+
+  .beachGallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .beachGallery-item {
+    position: relative;
+    cursor: pointer;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #fff8dc;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: .3s;
+    opacity: 0;
+    animation: galleryFade 0.8s forwards ease-out;
+  }
+
+  @keyframes galleryFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .beachGallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .beachGallery-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px 18px;
+    background: linear-gradient(135deg,#fff8dc 70%,rgba(255,250,205,0.9));
+    color: #cc7722;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px #ffffffcc;
+  }
+
+  /* Modal */
+  #beachGalleryModal {
+    display: none;
+    position: fixed;
+    z-index: 4000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,50,0.85);
+    backdrop-filter: blur(6px);
+  }
+
+  #beachGalleryModalImg {
+    max-width: 85%;
+    max-height: 80vh;
+    margin: 60px auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #f4a261;
+  }
+
+  #beachGalleryModalText {
+    text-align: center;
+    font-size: 2rem;
+    font-family: 'Great Vibes', cursive;
+    color: #f4a261;
+  }
+
+  .beachGalleryClose,
+  .beachGalleryPrev,
+  .beachGalleryNext {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 45px;
+    color: #f4a261;
+    padding: 10px 14px;
+    cursor: pointer;
+    background: rgba(255,250,205,0.9);
+    border-radius: 12px;
+  }
+
+  .beachGalleryClose {
+    top: 20px;
+    right: 25px;
+    transform: none;
+    background: transparent;
+    font-size: 55px;
+    color: #fffacd;
+  }
+
+  .beachGalleryPrev { left: 20px; }
+  .beachGalleryNext { right: 20px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<header>
+  <div class="logo">
+    <img src="logohome.jpg" alt="Baguio Beach Logo" />
+    BAGUIO BEACH
+  </div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#contact">CONTACT</a>
+
+    <!-- NEW: scrolls to gallery -->
+    <a href="#beachGallerySection">GALLERY</a>
+
+    <a href="#bs-cottage-section" class="cottage-btn">COTTAGE</a>
+  </nav>
+</header>
+
+<!-- HOME SECTION -->
+<main id="home">
+  <section class="title-section">
+    <h1 class="main-title">WELCOME TO BAGUIO BEACH</h1>
+    <button class="bs-btn" onclick="goToRooms()">Book Now</button>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <img src="room1.jpg">
+      <div class="card-info">
+        <div class="card-name">ROOM 1</div>
+        <div class="stars">★★★★★</div>
+        <div class="card-description">FAMILY SIZE</div>        
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="room2.jpg">
+      <div class="card-info">
+        <div class="card-name">ROOM 2</div>
+        <div class="stars">★★★★★</div>
+        <div class="card-description">FAMILY SIZE</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="room3.jpg">
+      <div class="card-info">
+        <div class="card-name">ROOM 3</div>
+        <div class="stars">★★★★★</div>
+        <div class="card-description">FAMILY SIZE</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 🛖 COTTAGE SECTION -->    
+<section id="bs-cottage-section" class="cottages-section">       
+    <h4 class="bs-section-title">OUR COTTAGES</h4>      
+    <main class="bs-grid">        
+        <!-- Cottage 1 -->  
+    <article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottage1.jpg,cottage1-1.jpg,cottage1.jpg">      
+  <h3 class="bs-title">Cottage 1</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 1')">Reserve</button>      
+</article>
+        
+<!-- Cottage 2 --> 
+ <article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottage1.jpg,cottage1-1.jpg,cottage6.jpg">      
+  <h3 class="bs-title">Cottage 2</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 2')">Reserve</button>      
+</article>        
+<!-- Cottage 3 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottage1.jpg,cottage1-1.jpg,cottage6.jpg">      
+  <h3 class="bs-title">Cottage 3</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 3')">Reserve</button>      
+</article>        
+<!-- Cottage 4 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottage1.jpg,cottage1-1.jpg,cottage6.jpg">      
+  <h3 class="bs-title">Cottage 4</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 4')">Reserve</button>      
+</article>        
+<!-- Cottage 5 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottage1.jpg,cottage1-1.jpg,cottage6.jpg">      
+  <h3 class="bs-title">Cottage 5</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 5')">Reserve</button>      
+</article>        
+<!-- Cottage 6 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="cottage1.jpg" data-images="cottages1.jpg,cottage1-1.jpg,cottage6.jpg">      
+  <h3 class="bs-title">Cottage 6</h3>      
+  <div class="bs-price">₱650/day or night</div>     
+  <p class="bs-caption">10 persons only — add ₱50 per head if exceeds 10</p>  
+  <button class="bs-btn" onclick="bsBookCottage('Cottage 6')">Reserve</button>      
+</article>   
+     
+
+    
+<!-- ROOMS SECTION TITLE -->  
+<article style="grid-column:1 / -1; text-align:center; margin-top:50px;">      
+  <h4 id="rooms-title" class="bs-section-title">ROOMS</h4>
+  </article>
+        
+<!-- Room 1 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="room1.jpg" data-images="room1.jpg,room2.jpg,room3.jpg">      
+  <h3 class="bs-title">Room 1</h3>      
+  <div class="bs-price">₱2000 24hours</div>  
+  <p class="bs-caption">FAMILY SIZE</p>  
+  <button class="bs-btn" onclick="bsBookRoom('Room 1')">Reserve</button>      
+</article>  
+      
+<!-- Room 2 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="room2.jpg" data-images="room1.jpg,room2.jpg,room3.jpg">      
+  <h3 class="bs-title">Room 2</h3>      
+  <div class="bs-price">₱2000 24hours</div>  
+  <p class="bs-caption">FAMILY SIZE</p>  
+  <button class="bs-btn" onclick="bsBookRoom('Room 2')">Reserve</button>      
+</article>   
+     
+<!-- Room 3 -->  
+<article class="bs-card">      
+  <img class="bs-card-img" src="room3.jpg" data-images="room4.jpg,room5.jpg,room6.jpg">      
+  <h3 class="bs-title">Room 3</h3>      
+  <div class="bs-price">₱2000 24hours</div>  
+  <p class="bs-caption">FAMILY SIZE</p>  
+  <button class="bs-btn" onclick="bsBookRoom('Room 3')">Reserve</button>      
+</article>  
+</main>
+</section>    
+<!-- IMAGE MODAL -->  
+<div id="bs-image-modal" class="bs-modal">    
+  <span class="bs-modal-btn" id="bs-prev-btn">&#10094;</span>    
+  <img id="bs-modal-image" src="">    
+  <span class="bs-modal-btn" id="bs-next-btn">&#10095;</span>    
+  <span class="bs-modal-btn" id="bs-close-img">&times;</span>    
+</div>    
+
+<!-- COTTAGE BOOKING MODAL -->  
+<div id="bs-cottage-modal" class="bs-modal">    
+  <div class="bs-modal-content">    
+    <button class="bs-close-btn" onclick="bsCloseCottageModal()">&times;</button>    
+    <h2>Cottage Booking</h2>    
+    <form onsubmit="bsSubmitCottage(event)">    
+      <label>Full Name</label>    
+      <input type="text" id="bs-c-full" required>    
+      <label>Phone Number</label>    
+      <input type="tel" id="bs-c-phone" required>    
+      <label>Cottage</label>    
+      <input type="text" id="bs-c-name" readonly>    
+      <label>Date</label>    
+      <input type="date" id="bs-c-date" required>    
+      <label>Session</label>    
+      <select id="bs-c-session" required>    
+        <option value="">Select</option>    
+        <option>Day</option>    
+        <option>Night</option>    
+      </select>    
+      <button class="bs-submit-btn" type="submit">Submit</button>    
+    </form>    
+  </div>    
+</div>    
+<!-- ROOM BOOKING MODAL -->  
+<div id="bs-room-modal" class="bs-modal">    
+  <div class="bs-modal-content">    
+    <button class="bs-close-btn" onclick="bsCloseRoomModal()">&times;</button>    
+    <h2>Room Booking</h2>    
+    
+    <form onsubmit="bsSubmitRoom(event)">    
+  <label>Full Name</label>    
+  <input type="text" id="bs-r-name" required>    
+
+  <label>Email</label>    
+  <input type="email" id="bs-r-email" required>    
+
+  <label>Phone Number</label>
+  <input type="tel" id="bs-r-phone" required>
+
+  <label>Room Number</label>    
+  <input type="text" id="bs-r-room" readonly>    
+
+  <label>Check-in Date</label>    
+  <input type="date" id="bs-r-in" required>    
+
+  <label>Check-out Date</label>    
+  <input type="date" id="bs-r-out" required>    
+
+  <button class="bs-submit-btn" type="submit">Book Now</button>    
+</form>    
+  </div>    
+</div>    
+<!-- BOOKING RECEIPT MODAL -->  
+<div id="bs-receipt-modal" class="bs-modal">    
+  <div class="bs-modal-content">    
+    <button class="bs-close-btn" onclick="bsCloseReceipt()">&times;</button>    
+    <h2>Booking Receipt</h2>    
+    <div id="bs-receipt-details"></div>    
+    <button class="bs-submit-btn" onclick="bsCloseReceipt()">OK</button>    
+  </div>    
+</div>
+</section>    
+<script>
+    
+ 
+/* ========== LOAD DYNAMIC PROPERTIES ON HOMEPAGE ========== */
+function loadDynamicProperties() {
+    const KEY_PROPERTIES = "PROPERTIES_LIST";
+    const properties = JSON.parse(localStorage.getItem(KEY_PROPERTIES) || "[]");
+    
+    // Clear existing dynamic properties
+    document.querySelectorAll('.dynamic-property').forEach(el => el.remove());
+    
+    // Get the cottages grid and rooms grid
+    const cottagesGrid = document.querySelector('.bs-grid');
+    const roomsTitle = document.getElementById('rooms-title');
+    
+    if (!cottagesGrid || !roomsTitle) return;
+    
+    // Sort properties: cottages first, then rooms
+    const cottages = properties.filter(p => p.type === 'cottage');
+    const rooms = properties.filter(p => p.type === 'room');
+    
+    // Add dynamic cottages
+    cottages.forEach(property => {
+        const cottageCard = document.createElement('article');
+        cottageCard.className = 'bs-card dynamic-property';
+        cottageCard.innerHTML = `
+            <img class="bs-card-img" src="${property.images.split(',')[0] || 'cottage1.jpg'}" 
+                 data-images="${property.images || 'cottage1.jpg'}">
+            <h3 class="bs-title">${property.title}</h3>
+            <div class="bs-price">${property.price}</div>
+            <p class="bs-caption">${property.description || 'No description available'}</p>
+            <button class="bs-btn" onclick="bsBookCottage('${property.title}')">Reserve</button>
+        `;
+        
+        // Insert before the rooms title
+        cottagesGrid.insertBefore(cottageCard, roomsTitle.parentElement);
+    });
+    
+    // Add dynamic rooms
+    rooms.forEach(property => {
+        const roomCard = document.createElement('article');
+        roomCard.className = 'bs-card dynamic-property';
+        roomCard.innerHTML = `
+            <img class="bs-card-img" src="${property.images.split(',')[0] || 'room1.jpg'}" 
+                 data-images="${property.images || 'room1.jpg'}">
+            <h3 class="bs-title">${property.title}</h3>
+            <div class="bs-price">${property.price}</div>
+            <p class="bs-caption">${property.description || 'No description available'}</p>
+            <button class="bs-btn" onclick="bsBookRoom('${property.title}')">Reserve</button>
+        `;
+        
+        // Insert after the rooms title
+        cottagesGrid.appendChild(roomCard);
+    });
+    
+    // Re-attach image click events to new cards
+    document.querySelectorAll('.dynamic-property .bs-card-img').forEach(img => {
+        img.addEventListener('click', () => {
+            bsImgArray = img.dataset.images.split(',');
+            bsImgIndex = 0;
+            bsModalImg.src = bsImgArray[bsImgIndex];
+            bsModal.style.display = 'flex';
+        });
+    });
+}
+
+// Load properties when homepage loads
+document.addEventListener('DOMContentLoaded', loadDynamicProperties);
+
+    
+    function goToRooms() {
+    document.getElementById('rooms-title').scrollIntoView({
+        behavior: 'smooth'
+    });
+} 
+ 
+/* ===== IMAGE MODAL ===== */    
+let bsImgArray = [];      
+let bsImgIndex = 0;    
+    
+const bsModal = document.getElementById('bs-image-modal');    
+const bsModalImg = document.getElementById('bs-modal-image');    
+document.querySelectorAll('.bs-card-img').forEach(img=>{    
+  img.addEventListener('click', ()=>{    
+    bsImgArray = img.dataset.images.split(',');    
+    bsImgIndex = 0;    
+    bsModalImg.src = bsImgArray[bsImgIndex];    
+    bsModal.style.display='flex';    
+  });    
+});    
+    
+document.getElementById('bs-next-btn').onclick = ()=>{    
+  bsImgIndex = (bsImgIndex+1) % bsImgArray.length;    
+  bsModalImg.src = bsImgArray[bsImgIndex];    
+};    
+document.getElementById('bs-prev-btn').onclick = ()=>{    
+  bsImgIndex = (bsImgIndex-1+bsImgArray.length) % bsImgArray.length;    
+  bsModalImg.src = bsImgArray[bsImgIndex];    
+};    
+document.getElementById('bs-close-img').onclick = ()=>{    
+  bsModal.style.display='none';    
+};    
+  
+  
+/* ===== SHOW RECEIPT ===== */    
+function bsShowReceipt(details){
+
+  document.getElementById('bs-receipt-details').innerHTML = `
+    <img src="logohome.jpg" class="bs-receipt-logo">
+
+    <h3 style="
+      text-align:center; 
+      margin-bottom:15px; 
+      font-size:20px; 
+      font-weight:700;
+      color:#1e40af;">
+      Booking Receipt
+    </h3>
+
+    <div style="border-top:1px solid #d1d5db; margin-bottom:10px;"></div>
+
+    <div style="color:#111827; font-size:16px;">
+  ${details}
+</div>
+
+    <div style="
+      border-top:1px solid #d1d5db; 
+      margin-top:15px; 
+      padding-top:12px; 
+      font-size:18px;
+      color:#111;">
+      <strong>Instruction:</strong><br>
+      Screenshot this receipt to present upon arrival at the resort.<br>
+     <strong>For any changes or concerns,PLEASE CONTACT US #09123446789</strong>
+    </div>
+
+    <div style="
+      border-top:1px solid #d1d5db; 
+      margin-top:12px; 
+      padding-top:10px; 
+      text-align:center; 
+      color:#6b7280;">
+      Thank you for booking with us!
+    </div>
+  `;
+
+  document.getElementById('bs-receipt-modal').style.display = 'flex';
+}
+  
+function bsCloseReceipt(){    
+  document.getElementById('bs-receipt-modal').style.display = 'none';    
+}    
+  
+  
+/* =======================================================  
+   ==========  COTTAGE BOOKING + AUTO RESET  =============   
+   ======================================================= */  
+function bsBookCottage(name){    
+  document.getElementById('bs-cottage-modal').style.display='flex';    
+  document.getElementById('bs-c-name').value=name;    
+}    
+  
+function bsCloseCottageModal(){    
+  document.getElementById('bs-cottage-modal').style.display='none';   
+}    
+  
+function bsSubmitCottage(e){    
+  e.preventDefault();    
+  
+  const name = document.getElementById('bs-c-full').value;    
+  const phone = document.getElementById('bs-c-phone').value;    
+  const cottage = document.getElementById('bs-c-name').value;    
+  const date = document.getElementById('bs-c-date').value;    
+  const session = document.getElementById('bs-c-session').value;    
+  
+  const details = `    
+    <p><strong>Name:</strong> ${name}</p>    
+    <p><strong>Phone:</strong> ${phone}</p>    
+    <p><strong>Cottage:</strong> ${cottage}</p>    
+    <p><strong>Date:</strong> ${date}</p>    
+    <p><strong>Capacity:</strong> 10 persons only</p>    
+    <p><strong>Extra Charge:</strong> ₱50 per head if exceeds 10</p>  
+    <p><strong>Session:</strong> ${session}</p>    
+    <p><strong>Price:</strong> ₱650/day or night</p>    
+  `;    
+  
+  bsShowReceipt(details);
+  saveCottageBooking({
+    name,
+    phone,
+    cottage,
+    date,
+    session,
+    status: "pending"
+});    
+  bsCloseCottageModal();    
+  
+  /* 🔥 RESET ALL COTTAGE FIELDS */  
+  document.getElementById('bs-c-full').value = "";  
+  document.getElementById('bs-c-phone').value = "";  
+  document.getElementById('bs-c-name').value = "";  
+  document.getElementById('bs-c-date').value = "";  
+  document.getElementById('bs-c-session').value = "";
+
+}    
+  
+  
+/* =======================================================  
+   ============  ROOM BOOKING + AUTO RESET  ==============   
+   ======================================================= */  
+function bsBookRoom(name){    
+  document.getElementById('bs-room-modal').style.display='flex';    
+  document.getElementById('bs-r-room').value=name;    
+}    
+  
+function bsCloseRoomModal(){    
+  document.getElementById('bs-room-modal').style.display='none';   
+}
+document.getElementById('bs-r-phone').value = "";    
+    
+function bsSubmitRoom(e){    
+  e.preventDefault();    
+
+  const name = document.getElementById('bs-r-name').value;    
+  const email = document.getElementById('bs-r-email').value;    
+  const phone = document.getElementById('bs-r-phone').value;
+  const room = document.getElementById('bs-r-room').value;    
+  const checkIn = document.getElementById('bs-r-in').value;    
+  const checkOut = document.getElementById('bs-r-out').value;    
+
+  const details = `    
+    <p><strong>Name:</strong> ${name}</p>    
+    <p><strong>Email:</strong> ${email}</p>
+    <p><strong>Phone:</strong> ${phone}</p>    
+    <p><strong>Room:</strong> ${room}</p>    
+    <p><strong>Check-in:</strong> ${checkIn}</p>    
+    <p><strong>Check-out:</strong> ${checkOut}</p>    
+    <p><strong>Capacity:</strong> Max 5 persons only</p>    
+    <p><strong>Extra Charge:</strong> ₱100 per head if exceeds 5</p>  
+    <p><strong>Price:</strong> ₱1500 per night</p>  
+  `;    
+
+  bsShowReceipt(details);
+  saveRoomBooking({
+    name,
+    email,
+    phone,
+    room,
+    checkin: checkIn,
+    checkout: checkOut,
+    status: "pending"
+});    
+  bsCloseRoomModal();    
+
+  document.getElementById('bs-r-name').value = "";  
+  document.getElementById('bs-r-email').value = "";  
+  document.getElementById('bs-r-phone').value = "";  
+  document.getElementById('bs-r-room').value = "";  
+  document.getElementById('bs-r-in').value = "";  
+  document.getElementById('bs-r-out').value = "";  
+ 
+}  
+
+// SAVE COTTAGE BOOKING TO LOCAL STORAGE
+function saveCottageBooking(data) {
+    let bookings = JSON.parse(localStorage.getItem("COTTAGE_BOOKINGS") || "[]");
+    bookings.push(data);
+    localStorage.setItem("COTTAGE_BOOKINGS", JSON.stringify(bookings));
+}
+
+// SAVE ROOM BOOKING TO LOCAL STORAGE
+function saveRoomBooking(data) {
+    let bookings = JSON.parse(localStorage.getItem("ROOM_BOOKINGS") || "[]");
+    bookings.push(data);
+    localStorage.setItem("ROOM_BOOKINGS", JSON.stringify(bookings));
+}
+</script>
+</section>
+
+<!-- ====================================================== -->
+<!-- 📌📌📌 INSERTED UNIQUE GALLERY SECTION STARTS HERE 📌📌📌 -->
+<!-- ====================================================== -->
+
+<section id="beachGallerySection" class="gallery-section">
+<h1 id="beachGalleryHeader">GALLERY</h1>
+
+<div class="beachGallery-grid" id="beachGallery">
+
+  <!-- ORIGINAL 3 ITEMS -->
+  <div class="beachGallery-item" data-i="0" data-title="BEACH FRONT" data-src="gallery1.jpg">
+    <img src="gallery1.jpg">
+    <div class="beachGallery-caption">BEACH FRONT</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="1" data-title="ENTRANCE" data-src="gallery2.jpg">
+    <img src="gallery2.jpg">
+    <div class="beachGallery-caption">ENTRANCE</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="2" data-title="ROOM AREA" data-src="gallery3.jpg">
+    <img src="gallery3.jpg">
+    <div class="beachGallery-caption">ROOM AREA</div>
+  </div>
+
+  <!-- ⭐ ADDED 9 NEW ITEMS BELOW (TOTAL = 12 ITEMS) ⭐ -->
+
+  <div class="beachGallery-item" data-i="3" data-title="FRONT COTTAGE" data-src="gallery4.jpg">
+    <img src="gallery4.jpg">
+    <div class="beachGallery-caption">FRONT COTTAGES</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="4" data-title="BATHROOM" data-src="gallery5.jpg">
+    <img src="gallery5.jpg">
+    <div class="beachGallery-caption">BATHROOM</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="5" data-title="BEACH BBQ AREA" data-src="gallery6.jpg">
+    <img src="gallery6.jpg">
+    <div class="beachGallery-caption">BEACH BBQ AREA</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="6" data-title="BACK COTTAGE" data-src="gallery7.jpg">
+    <img src="gallery7.jpg">
+    <div class="beachGallery-caption">BACK COTTAGE</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="7" data-title="STAIRS" data-src="gallery8.jpg">
+    <img src="gallery8.jpg">
+    <div class="beachGallery-caption">STAIRS</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="8" data-title="CRYSTAL CLEAR WATER" data-src="gallery9.jpg">
+    <img src="gallery9.jpg">
+    <div class="beachGallery-caption">CRYSTAL CLEAR WATER</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="9" data-title="KAYAK SUNSET" data-src="gallery10.jpg">
+    <img src="gallery10.jpg">
+    <div class="beachGallery-caption">KAYAK SUNSET</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="10" data-title="SNORKELING AREA" data-src="gallery11.jpg">
+    <img src="gallery11.jpg">
+    <div class="beachGallery-caption">SNORKELING AREA</div>
+  </div>
+
+  <div class="beachGallery-item" data-i="11" data-title="ISLAND HOPPING" data-src="gallery12.jpg">
+    <img src="gallery12.jpg">
+    <div class="beachGallery-caption">ISLAND HOPPING</div>
+  </div>
+
+</div>
+  
+
+<!-- Modal -->
+<div id="beachGalleryModal">
+  <span class="beachGalleryClose" id="beachGalleryClose">&times;</span>
+  <span class="beachGalleryPrev" id="beachGalleryPrev">&#60;</span>
+  <img id="beachGalleryModalImg">
+  <span class="beachGalleryNext" id="beachGalleryNext">&#62;</span>
+  <div id="beachGalleryModalText"></div>
+</div>
+
+<script>
+  const gallery = document.getElementById("beachGallery");
+  const modal = document.getElementById("beachGalleryModal");
+  const modalImg = document.getElementById("beachGalleryModalImg");
+  const modalText = document.getElementById("beachGalleryModalText");
+  const closeBtn = document.getElementById("beachGalleryClose");
+  const prevBtn = document.getElementById("beachGalleryPrev");
+  const nextBtn = document.getElementById("beachGalleryNext");
+
+  let index = 0;
+  const items = [...gallery.querySelectorAll(".beachGallery-item")].map(item => ({
+    src: item.dataset.src,
+    title: item.dataset.title
+  }));
+
+  function openModal(i){
+    index = i;
+    modal.style.display = "block";
+    modalImg.src = items[i].src;
+    modalText.textContent = items[i].title;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal(){
+    modal.style.display = "none";
+    document.body.style.overflow = "auto";
+  }
+
+  function next(){
+    index = (index + 1) % items.length;
+    openModal(index);
+  }
+
+  function prev(){
+    index = (index - 1 + items.length) % items.length;
+    openModal(index);
+  }
+
+  gallery.addEventListener("click", e => {
+    const card = e.target.closest(".beachGallery-item");
+    if (!card) return;
+    openModal(parseInt(card.dataset.i));
+  });
+
+  closeBtn.onclick = closeModal;
+  nextBtn.onclick = next;
+  prevBtn.onclick = prev;
+  modal.onclick = e => {
+    if (e.target === modal) closeModal();
+  };
+</script>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- 📌📌📌 END OF INSERTED GALLERY SECTION 📌📌📌 -->
+<!-- ====================================================== -->
+
+<!-- Your other sections here... (Rooms, Cottages, etc.) -->
+
+
+<!-- ⭐ CONTACT SECTION (safe class names + icons restored) -->
+<section id="contact" class="contact-section">
+
+  <style>
+    /* ===========================
+       SAFE CONTACT SECTION STYLES
+       =========================== */
+
+    .contact-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(to bottom, #7ddff8 0%, #45c2e8 40%, #1ba3c4 100%);
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Bubbles */
+    .contact-bubbles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .contact-bubble {
+      position: absolute;
+      bottom: -150px;
+      width: 22px;
+      height: 22px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 50%;
+      animation: contact-bubble-rise 11s infinite ease-in-out;
+    }
+
+    @keyframes contact-bubble-rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.75; }
+      100% { transform: translateY(-1300px) scale(1.8); opacity: 0; }
+    }
+
+    /* Glass Shadow */
+    .contact-shadow-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1100px;
+      height: 580px;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0px 0 60px 30px rgba(0, 200, 255, 0.35);
+      filter: blur(25px);
+      transform: translate(-50%, -50%);
+      border-radius: 20px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* MAIN WRAPPER */
+    .contact-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 1100px;
+      width: 90vw;
+      display: flex;
+      gap: 70px;
+      padding: 40px 50px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.35);
+      z-index: 10;
+      color: white;
+    }
+
+    .contact-left,
+    .contact-right {
+      flex: 1;
+    }
+
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #000;
+      text-shadow: 0px 3px 12px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+    }
+
+    .contact-sub {
+      font-size: 1rem;
+      max-width: 450px;
+      margin-bottom: 45px;
+      color: #e5faff;
+      line-height: 1.6;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .contact-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .contact-icon-circle svg {
+      width: 20px;
+      height: 20px;
+      fill: #009ecb;
+    }
+
+    .contact-info-text strong {
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+
+    /* FORM BOX */
+    .contact-form-box {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      padding: 40px 45px;
+      color: #003049;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    .contact-form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+
+    .contact-form-box input,
+    .contact-form-box textarea {
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 13px 15px;
+      margin-bottom: 15px;
+      border: none;
+      border-bottom: 2px solid #bbdbe6;
+      background: rgba(255,255,255,0.7);
+      border-radius: 6px 6px 0 0;
+      color: #003049;
+    }
+
+    /* Center SEND Button */
+    .contact-send-btn {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .contact-send-btn button {
+      width: 180px;
+      background: linear-gradient(45deg, #06b6d4, #0284c7);
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .contact-send-btn button:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 860px) {
+      .contact-wrapper {
+        flex-direction: column;
+        width: 95vw;
+        height: auto;
+        padding: 30px;
+      }
+    }
+ 
+ /* MESSAGE FORM CONTAINER */
+.message-card {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+}
+
+/* FORM TITLE */
+.message-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* INPUTS */
+.message-card input,
+.message-card textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    transition: 0.25s;
+    background: #f8fafc;
+}
+
+/* INPUT FOCUS EFFECT */
+.message-card input:focus,
+.message-card textarea:focus {
+    border-color: #0ea5e9;
+    background: #ffffff;
+    outline: none;
+    box-shadow: 0px 0px 4px rgba(14,165,233,0.4);
+}
+
+/* TEXTAREA HEIGHT */
+.message-card textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+.message-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* BUTTON HOVER */
+.message-btn:hover {
+    background: #0284c7;
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 600px) {
+    .message-card {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .message-btn {
+        font-size: 15px;
+    }
+}
+  </style>
+
+
+  <!-- BUBBLES -->
+  <div class="contact-bubbles">
+    <div class="contact-bubble" style="left:10%; animation-delay:0s;"></div>
+    <div class="contact-bubble" style="left:20%; animation-delay:2s;"></div>
+    <div class="contact-bubble" style="left:30%; animation-delay:4s;"></div>
+    <div class="contact-bubble" style="left:40%; animation-delay:1s;"></div>
+    <div class="contact-bubble" style="left:50%; animation-delay:3s;"></div>
+    <div class="contact-bubble" style="left:60%; animation-delay:5s;"></div>
+    <div class="contact-bubble" style="left:70%; animation-delay:2s;"></div>
+    <div class="contact-bubble" style="left:80%; animation-delay:4s;"></div>
+    <div class="contact-bubble" style="left:90%; animation-delay:1s;"></div>
+  </div>
+
+  <!-- SHADOW -->
+  <div class="contact-shadow-box"></div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="contact-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="contact-left">
+      <h1 class="contact-title">Contact Us</h1>
+      <p class="contact-sub">Lorem ipsum is simply dummy text of the printing and typesetting industry.</p>
+
+      <div class="contact-info-list">
+
+        <!-- ADDRESS -->
+        <div class="contact-info-item">
+          <div class="contact-icon-circle">
+            <!-- LOCATION ICON -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="contact-info-text">
+            <strong>Address</strong><br />
+            4671 Sugar Camp Road, Owatonna, Minnesota, 55060
+          </div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="contact-info-item">
+          <div class="contact-icon-circle">
+            <!-- PHONE ICON -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M6.62 10.79a15.091 15.091 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.12.45 2.33.69 3.57.69a1 1 0 011 1V20a1 1 0 01-1 1c-9.39 0-17-7.61-17-17a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.24 2.45.69 3.57a1 1 0 01-.27 1.11l-2.2 2.2z"/>
+            </svg>
+          </div>
+          <div class="contact-info-text">
+            <strong>Phone</strong><br />
+            571-457-2321
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="contact-info-item">
+          <div class="contact-icon-circle">
+            <!-- EMAIL ICON -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0
+               002 2h16a2 2 0 002-2V6a2 2 
+               0 00-2-2zm0 2v.01L12 13 4 
+               6.01V6h16zM4 18V8l8 5 8-5v10H4z"/>
+            </svg>
+          </div>
+          <div class="contact-info-text">
+            <strong>Email</strong><br />
+            ntamerwool@mrfrano.ga
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="contact-right">
+      <div class="message-card">
+    <h2>Send Us a Message</h2>
+
+    <form id="messageForm">
+        <input type="text" id="msgName" placeholder="Your Name" required>
+        <input type="email" id="msgEmail" placeholder="Your Email" required>
+        <textarea id="msgText" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="message-btn">Send Message</button>
+    </form>
+</div>
+    </div>
+
+  </div>
+  
+  <script>
+const KEY_MESSAGES = "MESSAGES_LIST";
+
+document.getElementById("messageForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("msgName").value.trim();
+    const email = document.getElementById("msgEmail").value.trim();
+    const text = document.getElementById("msgText").value.trim();
+
+    const messages = JSON.parse(localStorage.getItem(KEY_MESSAGES) || "[]");
+
+    messages.push({
+        name,
+        email,
+        text,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(KEY_MESSAGES, JSON.stringify(messages));
+
+    alert("Message sent!");
+    this.reset();
+});
+</script>
+
+</section>
+
+
+<!--========= FOOTER========= -->
+<!-- ====================================================== -->
+
+
+<style>
+    /* CSS */
+    body {
+      margin: 0;
+      background-color: #f0f8ff; /* Light blue background for the page to complement the beach theme */
+      font-family: Arial, sans-serif;
+    }
+    footer {
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); /* Beach-themed background image (placeholder from Unsplash) */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff; /* White text for contrast */
+      padding: 40px 20px 20px 20px;
+      font-size: 14px;
+      position: relative;
+    }
+
+    /* Overlay for better text readability */
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark overlay */
+      z-index: 1;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      position: relative;
+      z-index: 2; /* Above the overlay */
+    }
+
+    .footer-logo-desc {
+      flex: 1 1 250px;
+      margin-right: 20px;
+    }
+
+    .footer-logo {
+      width: 80px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+      border: 2px solid #fff; /* White border for logo */
+    }
+
+    .footer-logo-desc p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      max-width: 300px;
+      color: #f0f8ff; /* Light blue for description */
+    }
+
+    .social-icons a {
+      color: #fff; /* White icons */
+      margin-right: 10px;
+      font-size: 18px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #87ceeb; /* Light blue hover */
+    }
+
+    .footer-links,
+    .footer-explore,
+    .footer-contact {
+      flex: 1 1 150px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links h4,
+    .footer-explore h4,
+    .footer-contact h4 {
+      color: #fff; /* White headings */
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .footer-links ul,
+    .footer-explore ul {
+      list-style: none;
+      padding: 0;
+      line-height: 1.8;
+    }
+
+    .footer-links ul li a,
+    .footer-explore ul li a {
+      color: #f0f8ff; /* Light blue links */
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: 13px;
+    }
+
+    .footer-links ul li a:hover,
+    .footer-explore ul li a:hover {
+      color: #87ceeb; /* Light blue hover */
+    }
+
+    .footer-contact ul {
+      list-style: none;
+      padding: 0;
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .footer-contact ul li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #f0f8ff; /* Light blue text */
+    }
+
+    .footer-contact ul li i {
+      margin-right: 8px;
+      color: #87ceeb; /* Light blue icons */
+      min-width: 16px;
+      text-align: center;
+    }
+
+    /* Footer bottom */
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.3); /* Semi-transparent white border */
+      text-align: center;
+      padding-top: 15px;
+      font-size: 12px;
+      color: #f0f8ff; /* Light blue text */
+      position: relative;
+      z-index: 2; /* Above overlay */
+    }
+
+    .footer-bottom a.developer-link {
+      color: #87ceeb; /* Light blue link */
+      text-decoration: none;
+    }
+
+    .footer-bottom a.developer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+      }
+
+      .footer-logo-desc,
+      .footer-links,
+      .footer-explore,
+      .footer-contact {
+        margin-right: 0;
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo-desc">
+        <!-- Palitan ang 'logo.png' sa iyong logo file path -->
+        <img src="logofooter.jpg" alt="Albay Tourism Logo" class="footer-logo" />
+        <p>
+          Explore the beauty of Baguio beach
+        </p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Link</h4>
+        <ul>
+          <li><a href="home">home</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Book now</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Cottage</a></li>          
+        </ul>
+      </div>
+      <div class="footer-explore">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Information</h4>
+        <ul>
+          <li>
+            <i class="fas fa-phone"></87 654 3219      +63 9123456789
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            info@albaytourism.com
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            Sugod, Tukuran, ZDS
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        © 2025 Baguio beach . All rights reserved.<br />
+        Developed by Group 6 — BSIS
+        Student
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
